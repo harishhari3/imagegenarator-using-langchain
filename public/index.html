@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Image Generator</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="container">
+        <h1>AI Image Generator</h1>
+        <p>Refines your idea with LangChain and generates images with OpenAI.</p>
+    </header>
+
+    <main class="container card">
+        <form id="gen-form">
+            <label for="prompt">Prompt</label>
+            <textarea id="prompt" placeholder="A serene lake at sunrise, mist over water, cinematic lighting" required></textarea>
+
+            <div class="row">
+                <div class="col">
+                    <label for="size">Size</label>
+                    <select id="size">
+                        <option value="256x256">256 x 256</option>
+                        <option value="512x512">512 x 512</option>
+                        <option value="1024x1024" selected>1024 x 1024</option>
+                    </select>
+                </div>
+                <div class="col">
+                    <label for="quality">Quality</label>
+                    <select id="quality">
+                        <option value="standard" selected>Standard</option>
+                        <option value="hd">HD</option>
+                    </select>
+                </div>
+                <div class="col checkbox-col">
+                    <label class="checkbox">
+                        <input type="checkbox" id="refine" checked />
+                        <span>Refine prompt</span>
+                    </label>
+                </div>
+            </div>
+
+            <button id="generate" type="submit">Generate Image</button>
+        </form>
+
+        <div id="status" class="status hidden"></div>
+
+        <div id="result" class="result hidden">
+            <h2>Result</h2>
+            <p class="used-prompt"><strong>Used prompt:</strong> <span id="used-prompt"></span></p>
+            <img id="image" alt="Generated result" />
+            <a id="download" class="download" download="ai-image.png">Download PNG</a>
+        </div>
+    </main>
+
+    <footer class="container foot">
+        <small>Built with FastAPI, LangChain, and OpenAI Images.</small>
+    </footer>
+
+    <script src="/app.js"></script>
+    <noscript>Please enable JavaScript to use this app.</noscript>
+    
+</body>
+</html>
+
+
